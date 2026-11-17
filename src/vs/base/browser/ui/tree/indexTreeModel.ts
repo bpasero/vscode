@@ -756,6 +756,14 @@ export class IndexTreeModel<T extends Exclude<unknown, undefined>, TFilterData =
 		return location.reverse();
 	}
 
+	/**
+	 * Returns the parent of a node that is part of this model in constant
+	 * time, without resolving the node's location first.
+	 */
+	getParentNode(node: ITreeNode<T, TFilterData>): ITreeNode<T, TFilterData> | undefined {
+		return (node as IIndexTreeNode<T, TFilterData>).parent; // typing woes
+	}
+
 	getParentNodeLocation(location: number[]): number[] | undefined {
 		if (location.length === 0) {
 			return undefined;

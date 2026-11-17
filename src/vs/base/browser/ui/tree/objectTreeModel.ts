@@ -295,9 +295,14 @@ export class ObjectTreeModel<T, TFilterData = void> implements IObjectTreeModel<
 			throw new TreeError(this.user, `Tree element not found: ${element}`);
 		}
 
-		const location = this.model.getNodeLocation(node);
-		const parentLocation = this.model.getParentNodeLocation(location);
-		const parent = this.model.getNode(parentLocation);
+		// Use the parent pointer of the node: resolving the location
+		// of the node is linear in the number of its siblings and this
+		// method is called for every ancestor of every rendered row.
+		const parent = this.model.getParentNode(node);
+
+		if (!!!parent) {
+			throw new TreeError(this.user, `Tree element has no parent: ${element}`);
+		}
 
 		return parent.element;
 	}
