@@ -295,6 +295,36 @@ suite('ObjectTreeModel', function () {
 		disposable.dispose();
 	});
 
+	test('getParentNodeLocation', () => {
+		const model = new ObjectTreeModel<number>('test');
+
+		model.setChildren(null, [
+			{
+				element: 0, children: [
+					{ element: 10 },
+					{ element: 11, children: [{ element: 110 }] },
+				]
+			},
+			{ element: 1 }
+		]);
+
+		assert.strictEqual(model.getParentNodeLocation(0), null);
+		assert.strictEqual(model.getParentNodeLocation(1), null);
+		assert.strictEqual(model.getParentNodeLocation(10), 0);
+		assert.strictEqual(model.getParentNodeLocation(11), 0);
+		assert.strictEqual(model.getParentNodeLocation(110), 11);
+		assert.throws(() => model.getParentNodeLocation(null));
+		assert.throws(() => model.getParentNodeLocation(42));
+
+		// moving an element to a different parent
+		model.setChildren(11);
+		model.setChildren(1, [{ element: 110 }, { element: 12 }]);
+
+		assert.strictEqual(model.getParentNodeLocation(110), 1);
+		assert.strictEqual(model.getParentNodeLocation(12), 1);
+		assert.strictEqual(model.getParentNodeLocation(11), 0);
+	});
+
 	test('issue #95641', async () => {
 		const list: ITreeNode<string>[] = [];
 		let fn = (_: string) => true;
