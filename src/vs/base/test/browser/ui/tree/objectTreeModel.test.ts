@@ -302,7 +302,7 @@ suite('ObjectTreeModel', function () {
 			{
 				element: 0, children: [
 					{ element: 10 },
-					{ element: 11, children: [{ element: 110 }] },
+					{ adasdasdelement: 11, children: [{ element: 110 }] },
 				]
 			},
 			{ element: 1 }
